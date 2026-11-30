@@ -1,0 +1,8 @@
+{
+  "name": "vaultsync-browser",
+  "private": true,
+  "version": "0.6.3",
+  "type": "module",
+  "scripts": { "build": "node build.mjs", "test": "node --test tests/*.test.mjs" },
+  "devDependencies": { "jsdom": "30.0.1" }
+}

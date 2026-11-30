@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="pt-BR">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>VaultSync</title><link rel="stylesheet" href="popup.css"></head>
+<body>
+  <h1>VaultSync</h1>
+  <p class="eyebrow">PREENCHIMENTO NO WINDOWS</p>
+  <p id="origin" dir="ltr">Conferindo a página…</p>
+  <p>Uma janela do VaultSync pedirá o desbloqueio e a confirmação do site.</p>
+  <p>O endereço do site vai apenas para o aplicativo local. A credencial escolhida vai somente para a página confirmada. Sem telemetria.</p>
+  <button id="fill" disabled>Preencher nesta página</button>
+  <button id="save" class="secondary" disabled>Salvar este login no VaultSync</button>
+  <label><input type="checkbox" id="auto"> Salvar automaticamente em todos os sites</label>
+  <button id="cancel" class="secondary" hidden>Cancelar solicitação</button>
+  <p id="status" role="status" aria-live="polite"></p>
+  <p><small>Alternativas: pressione <strong>Alt+Shift+V</strong> ou clique com o botão direito dentro do campo e escolha <strong>Preencher com VaultSync</strong>.</small></p>
+  <small>Salvar envia o que já está digitado no formulário para o VaultSync aberto, que pede sua confirmação antes de gravar.</small>
+  <small>Ligar o automático concede à extensão acesso a todos os sites HTTPS, pedido pelo próprio Firefox. Ela observa apenas o envio de formulários de login, e o VaultSync continua pedindo sua confirmação antes de gravar. Desligue aqui ou revogue em about:addons quando quiser.</small>
+  <small>Somente HTTPS e formulário principal. Não preenche iframes nem envia o login. Nenhuma senha fica salva na extensão.</small>
+  <script src="popup.js"></script>
+</body></html>
