@@ -48,7 +48,12 @@ class SensitiveClipboard {
     final generation = ++_generation;
     _timer?.cancel();
     return _serial(() async {
-      if (_disposed || generation != _generation || !isAllowed()) return false;
+      if (_disposed || generation != _generation) return false;
+      if (!isAllowed()) {
+        _clearRequested = true;
+        await _clearOwned();
+        return false;
+      }
       try {
         await _access.write(value);
         _ownedValue = sensitive ? value : null;

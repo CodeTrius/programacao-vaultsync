@@ -29,6 +29,17 @@ void main() {
     await clipboard.retryClear();
     expect(access.value, '');
   });
+  test('cópia recusada não deixa a senha anterior sem limpeza', () async {
+    expect(await clipboard.copy('segredo', sensitive: true, isAllowed: () => true), isTrue);
+    expect(await clipboard.copy('outro', sensitive: true, isAllowed: () => false), isFalse);
+    expect(access.value, '');
+  });
+  test('cópia recusada preserva conteúdo externo', () async {
+    await clipboard.copy('segredo', sensitive: true, isAllowed: () => true);
+    access.value = 'externo';
+    expect(await clipboard.copy('outro', sensitive: true, isAllowed: () => false), isFalse);
+    expect(access.value, 'externo');
+  });
   test('temporizador continua independente da tela', () async {
     await controller.copyToClipboard('segredo', sensitive: true);
     controller.lock(clearClipboard: false);
